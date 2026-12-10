@@ -1,5 +1,7 @@
 -- downloads cPod onto a device
 
+
+
 -- deps: aukit, basalt, taskmaster
 
 
@@ -18,11 +20,15 @@ shell.run("wget run https://basalt.madefor.cc/2.5/install.lua minified")
 
 -- get main program
 
-shell.run('wget https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/main.lua')
-shell.run('wget https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/startup.lua')
-shell.run('wget https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/utils.lua')
-shell.run('wget https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/.version.lua')
+local files = { "main.lua", "startup.lua", "utils.lua", ".version" }
+local base_url = "https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/"
 
+for _, file in ipairs(files) do
+    if fs.exists(file) then
+        fs.delete(file)
+    end
+    shell.run("wget", base_url .. file)
+end
 
 
 print('Done!')

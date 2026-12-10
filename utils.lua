@@ -27,3 +27,5 @@ function utils.internet.url_encode(str)
     end)
     return str
 end
+
+return utils
