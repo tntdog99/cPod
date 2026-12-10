@@ -25,6 +25,4 @@ shell.run('wget https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/
 
 
 
-term.clear()
-term.setCursorPos(1,1)
 print('Done!')
