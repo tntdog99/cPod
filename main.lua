@@ -129,12 +129,12 @@ local song_frame = player_tab:addFrame({
 url_input_frame:addLabel({
     text = 'Enter Youtube URL:',
     width = TERMINAL_WIDTH - MARGIN,
-    Y = 2,
+    y = 2,
 })
 local url_input_element = url_input_frame:addInput({
     placeholder = 'Enter URL',
     width = TERMINAL_WIDTH - MARGIN,
-    Y = 3
+    y = 3
 })
 
 local url_input_button = url_input_frame:addButton({
@@ -161,6 +161,6 @@ end)
 
 song_frame:addLabel({
     text = 'TESTING',
-    Y = 2
+    y = 2
 })
 basalt.run()
