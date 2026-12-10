@@ -13,6 +13,8 @@ shell.run('wget https://gist.githubusercontent.com/MCJack123/1678fb2c240052f1480
 
 shell.run('wget https://github.com/MCJack123/AUKit/releases/download/1.9.1/aukit.min.lua')
 
+fs.move('aukit.min.lua', 'aukit.lua')
+
 -- basalt
 
 shell.run("wget run https://basalt.madefor.cc/2.5/install.lua minified")
