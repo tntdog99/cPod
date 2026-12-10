@@ -13,7 +13,7 @@ function utils.internet.get_safe(url, headers)
 end
 
 function utils.internet.print_error(err_bundle)
-    error("Error: " .. err_bundle[1] .. " - " .. err_bundle[2])
+    error("Error: " .. err_bundle[1] .. " - " .. err_bundle[2].readAll())
 end
 
 function utils.internet.url_encode(str)
