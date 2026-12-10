@@ -10,7 +10,7 @@ version_file.close()
 
 -- check the github repo for the latest version
 
-local success, latest_version = utils.internet.get_safe("https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/.version.lua")
+local success, latest_version = utils.internet.get_safe("https://raw.githubusercontent.com/tntdog99/cPod/refs/heads/main/.version")
 
 if success then
     if installed_version ~= latest_version then
