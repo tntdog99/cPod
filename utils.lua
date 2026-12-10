@@ -1,0 +1,29 @@
+local utils = {
+    internet = {}
+}
+
+
+function utils.internet.get_safe(url, headers)
+    local response, err, err_message = http.get(url, headers)
+    if response then
+        return true, response.readAll()
+    else
+        return false, {err, err_message}
+    end
+end
+
+function utils.internet.print_error(err_bundle)
+    error("Error: " .. err_bundle[1] .. " - " .. err_bundle[2])
+end
+
+function utils.internet.url_encode(str)
+    if str == nil then
+        return ""
+    end
+
+    str = string.gsub(str, "\n", "\r\n")
+    str = string.gsub(str, "([^%w%-_%.~])", function(char)
+        return string.format("%%%02X", string.byte(char))
+    end)
+    return str
+end
