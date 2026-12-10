@@ -118,11 +118,11 @@ for _, setting in pairs(SETTINGS_LIST) do
         
 end
 local url_input_frame = player_tab:addFrame({
-    visible = basalt.computed(function() return mode:get() == "url_input" end),
+    visible = basalt.computed(function() return player_state:get() == "url_input" end),
 })
 
 local song_frame = player_tab:addFrame({
-    visible = basalt.computed(function() return mode:get() == "playing" end),
+    visible = basalt.computed(function() return player_state:get() == "playing" end),
 })
 
 
