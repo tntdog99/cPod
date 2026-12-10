@@ -7,6 +7,9 @@ local frame = basalt.getMainFrame()
 
 local TERMINAL_WIDTH, TERMINAL_HEIGHT = term.getSize()
 
+local player_state = basalt.state('url_input')
+
+local MARGIN = 2
 
 -- get main stuff set up
 local main_tabs = frame:addTabControl({
@@ -17,9 +20,11 @@ local main_tabs = frame:addTabControl({
 
 
 
--- TODO, create settings menu, WIP
 -- TODO, make player menu.
+    -- TODO line 147
+    -- TODO line 158
 
+-- TODO add more customization options to the settings menu
 
 -- displayed settings that can be changed in the menu
 
@@ -51,7 +56,7 @@ local settings_tab = main_tabs:addTab("Settings")
 
 local settings_sub_tabs = settings_tab:addTabControl({
     width = TERMINAL_WIDTH,
-    height = TERMINAL_HEIGHT
+    height = TERMINAL_HEIGHT -1 -- because the main tabs take up a row
 })
 
 -- add all the settings to the settings tab
@@ -62,28 +67,26 @@ for _, setting in pairs(SETTINGS_LIST) do
     local setting_value = settings.get(setting.internal_name)
 
     local column = setting_tab:addColumn({
-        width = TERMINAL_WIDTH,
-        height = TERMINAL_HEIGHT,
         gap = 1
     })
 
     local setting_label = column:addLabel({
         text = "Current value: " .. tostring(setting_value),
-        width = TERMINAL_WIDTH - 2,
+        width = TERMINAL_WIDTH - MARGIN,
     })
 
     local setting_description = column:addLabel({
         text = "Description: " .. setting.description,
-        width = TERMINAL_WIDTH - 2,
+        width = TERMINAL_WIDTH - MARGIN,
     })
 
     local setting_type = column:addLabel({
         text = "Type: " .. setting.type,
-        width = TERMINAL_WIDTH - 2,
+        width = TERMINAL_WIDTH - MARGIN,
     })
 
     local setting_input = column:addInput({
-        width = TERMINAL_WIDTH - 2,
+        width = TERMINAL_WIDTH - MARGIN,
         placeholder = "Enter new value"
     })
 
@@ -91,13 +94,15 @@ for _, setting in pairs(SETTINGS_LIST) do
         text = "Save",
         width = 10,
         height = 1,
+        alignSelf = "center",
     })
 
     local setting_reset_button = column:addButton({
         text = "Reset to default",
         width = 20,
         height = 1,
-        background = colors.red
+        background = colors.red,
+        alignSelf = "center",
     })
 
     setting_button:onClick(function ()
@@ -112,9 +117,46 @@ for _, setting in pairs(SETTINGS_LIST) do
     end)
         
 end
+local url_input_frame = player_tab:addFrame({
+    visible = basalt.computed(function() return mode:get() == "url_input" end),
+})
+
+local song_frame = player_tab:addFrame({
+    visible = basalt.computed(function() return mode:get() == "playing" end),
+})
 
 
+url_input_frame:addLabel({
+    text = 'Enter Youtube URL:',
+    width = TERMINAL_WIDTH - MARGIN,
+})
+local url_input_element = url_input_frame:addInput({
+    placeholder = 'Enter URL',
+    width = TERMINAL_WIDTH - MARGIN,
+})
+
+local url_input_button = url_input_frame:addButton({
+    text = 'Play',
+    width = 10,
+    height = 1,
+})
+
+url_input_button:onClick(function ()
+    local url = url_input_element:getText()
+    if url == "" then
+        return
+    end
+
+    -- TODO, validate the url is a valid youtube url
+
+    -- TODO, download the audio from the youtube url and play it
 
 
+    player_state:set("playing")
+end)
 
+
+song_frame:addLabel({
+    text = 'TESTING',
+})
 basalt.run()
