@@ -70,24 +70,20 @@ for _, setting in pairs(SETTINGS_LIST) do
     local setting_label = column:addLabel({
         text = "Current value: " .. tostring(setting_value),
         width = TERMINAL_WIDTH - 2,
-        height = 1,
     })
 
     local setting_description = column:addLabel({
         text = "Description: " .. setting.description,
         width = TERMINAL_WIDTH - 2,
-        height = 1,
     })
 
     local setting_type = column:addLabel({
         text = "Type: " .. setting.type,
         width = TERMINAL_WIDTH - 2,
-        height = 1,
     })
 
     local setting_input = column:addInput({
         width = TERMINAL_WIDTH - 2,
-        height = 1,
         placeholder = "Enter new value"
     })
 

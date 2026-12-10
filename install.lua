@@ -19,7 +19,7 @@ end
 
 -- basalt
 
-if not fs.exists('basalt') then
+if not fs.exists('basalt.lua') then
     shell.run("wget run https://basalt.madefor.cc/2.5/install.lua minified")
 end
 
