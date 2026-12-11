@@ -140,7 +140,8 @@ for _, setting in pairs(SETTINGS_LIST) do
         end
     end
     local button_column = setting_tab:addColumn({
-        gap = 1
+        gap = 1,
+        y = basalt.computed(function() return label_column.y + label_column.height + 2 end)
     })
 
 
