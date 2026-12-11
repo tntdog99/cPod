@@ -97,9 +97,7 @@ local function get_playlist_info(playlist_url)
         utils.internet.print_error(response)
         return nil
     end
-    local videos = response
-    response.close()
-    return textutils.unserializeJSON(videos)
+    return textutils.unserializeJSON(response)
 end
 
 
@@ -308,14 +306,7 @@ url_input_button:onClick(function ()
 
     if player_video_state.next_up ~= nil then
         for _, video in ipairs(player_video_state.next_up) do
-            local display = ''
-            for key, value in pairs(video) do
-                if key == 'title' then
-                    display = value .. display
-                elseif key == 'duration' then
-                    display = display .. ' - ' .. value
-                end
-            end
+            local display = video.title .. ' - ' .. video.duration
             up_next_list:addItem(display)
         end
     end
@@ -379,7 +370,7 @@ local seek_right_button = playback_button_row:addButton({
 
 
 
-local up_next_list = song_frame:addList({
+up_next_list = song_frame:addList({
     y = 8,
     width = song_frame.width,
     height = TERMINAL_HEIGHT - 8 - MARGIN,

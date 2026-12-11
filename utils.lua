@@ -6,7 +6,9 @@ local utils = {
 function utils.internet.get_safe(url, headers, binary)
     local response, err, err_message = http.get(url, headers, binary)
     if response then
-        return true, response.readAll()
+        local resp = response.readAll()
+        response.close()
+        return true, resp
     else
         return false, {err, err_message}
     end
