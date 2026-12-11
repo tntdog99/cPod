@@ -110,7 +110,7 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         text = setting.display_name,
         value = tab_index
     })
-    local setting_tab = settings_column.addFrame({
+    local setting_tab = settings_column:addFrame({
         height = TERMINAL_HEIGHT - 1,
         width = TERMINAL_WIDTH,
         visible = basalt.computed(function() return settings_tab_state:get() == tab_index end)
