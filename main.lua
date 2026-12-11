@@ -133,7 +133,7 @@ for _, setting in pairs(SETTINGS_LIST) do
         for color_index, color in pairs(colors) do
             if type(color) == 'number' then
                 setting_input:addItem({
-                    text = color,
+                    text = color_index,
                     value = color_index
                 })
             end
