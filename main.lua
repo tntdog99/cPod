@@ -311,7 +311,7 @@ url_input_button:onClick(function ()
     clear_object(up_next_column)
     if player_video_state.next_up ~= nil then
         for _, video in ipairs(player_video_state.next_up) do
-            local display = video.title .. ' - ' .. video.duration
+            local display = video.title .. ' - \n' .. video.duration
             local song_button = up_next_column:addButton({
                 text = display,
                 height = 3,
