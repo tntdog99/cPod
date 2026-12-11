@@ -47,6 +47,14 @@ local SETTINGS_LIST = {
         type = 'color',
         setting_type = 'string',
         default = 'lightGray'
+    },
+    {
+        display_name = 'Main background color',
+        description = "The color of the background for the entire program",
+        internal_name = 'cPod.main_background_color',
+        type = 'color',
+        setting_type = 'string',
+        default = 'black'
     }
 }
 
@@ -65,7 +73,7 @@ end
 
 local MAIN_TAB_COLOR_PRIMARY = colors[settings.get('cPod.main_tab_color_primary')]
 local MAIN_TAB_COLOR_SECONDARY = colors[settings.get('cPod.main_tab_color_secondary')]
-
+local MAIN_BACKGROUND_COLOR = colors[settings.get('cPod.main_background_color')]
 
 -- get main stuff set up
 local main_tabs = frame:addTabControl({
@@ -114,22 +122,27 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
     local setting_value = settings.get(setting.internal_name)
 
     local label_column = setting_tab:addColumn({
-        gap = 1
+        gap = 1,
+        background = MAIN_BACKGROUND_COLOR,
+
     })
 
     local setting_label = label_column:addLabel({
         text = "Current value: " .. tostring(setting_value),
         width = TERMINAL_WIDTH - MARGIN,
+        background = false
     })
 
     local setting_description = label_column:addLabel({
         text = "Description: " .. setting.description,
         width = TERMINAL_WIDTH - MARGIN,
+        background = false
     })
 
     local setting_type = label_column:addLabel({
         text = "Type: " .. setting.type,
         width = TERMINAL_WIDTH - MARGIN,
+        background = false
     })
     local setting_input
     if setting.type == 'string' then
@@ -154,7 +167,8 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
     end
     local button_column = setting_tab:addColumn({
         gap = 1,
-        y = basalt.computed(function() return label_column.y + label_column.height + 1 end)
+        y = basalt.computed(function() return label_column.y + label_column.height + 1 end),
+        background = MAIN_BACKGROUND_COLOR
     })
 
 
@@ -220,18 +234,20 @@ url_input_frame:addLabel({
     text = 'Enter Youtube URL:',
     width = TERMINAL_WIDTH - MARGIN,
     y = 2,
+    background = MAIN_BACKGROUND_COLOR
 })
 local url_input_element = url_input_frame:addInput({
     placeholder = 'Enter URL',
     width = TERMINAL_WIDTH - MARGIN,
-    y = 3
+    y = 3,
 })
 
 local url_input_button = url_input_frame:addButton({
     text = 'Play',
     width = 10,
     height = 1,
-    y = 4
+    y = 4,
+    background = MAIN_BACKGROUND_COLOR
 })
 
 url_input_button:onClick(function ()
@@ -251,7 +267,8 @@ end)
 
 local song_name_label = song_frame:addLabel({
     text = 'song_name',
-    y = 2
+    y = 2,
+    background = MAIN_BACKGROUND_COLOR,
 })
 
 local progress_bar = song_frame:addProgressBar({
@@ -262,12 +279,14 @@ local progress_bar = song_frame:addProgressBar({
 local current_time_label = song_frame:addLabel({
     text = 'current_time',
     y = 5,
-    alignSelf = 'left'
+    alignSelf = 'left',
+    background = MAIN_BACKGROUND_COLOR,
 })
 local song_time_label = song_frame:addLabel({
     text = 'song_time',
     y = 5,
-    alignSelf = 'right'
+    alignSelf = 'right',
+    background = MAIN_BACKGROUND_COLOR,
 })
 
 local seek_left_button = song_frame:addButton({
@@ -275,7 +294,8 @@ local seek_left_button = song_frame:addButton({
     width = 3,
     height = 1,
     y = 6,
-    x = MARGIN
+    x = MARGIN,
+    background = MAIN_BACKGROUND_COLOR,
 })
 
 local seek_right_button = song_frame:addButton({
@@ -283,7 +303,8 @@ local seek_right_button = song_frame:addButton({
     width = 3,
     height = 1,
     y = 6,
-    x = TERMINAL_WIDTH - MARGIN - 3
+    x = TERMINAL_WIDTH - MARGIN,
+    background = MAIN_BACKGROUND_COLOR,
 })
 
 local up_next_list = song_frame:addList({
