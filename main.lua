@@ -88,16 +88,35 @@ local player_tab = main_tabs:addTab("Player")
 
 local settings_tab = main_tabs:addTab("Settings")
 
-local settings_sub_tabs = settings_tab:addTabControl({
-    width = TERMINAL_WIDTH,
-    height = TERMINAL_HEIGHT -1 -- because the main tabs take up a row
+local settings_tab_state = basalt.state(1)
+
+local settings_column = settings_tab:addColumn({
+    gap = 1,
+    width = 20,
+    x = 1,
+    y = 1
+})
+
+local settings_dropdown = settings_column:addDropdown({
+    text = "Select setting",
+    width = TERMINAL_WIDTH - MARGIN,
+    dropHeight = 5,
 })
 
 -- add all the settings to the settings tab
 
-for _, setting in pairs(SETTINGS_LIST) do
-    local setting_tab = settings_sub_tabs:addTab(setting.display_name)
+for tab_index, setting in pairs(SETTINGS_LIST) do
+    settings_dropdown:addItem({
+        text = setting.display_name,
+        value = tab_index
+    })
+    local setting_tab = settings_column.addFrame({
+        height = TERMINAL_HEIGHT - 1,
+        width = TERMINAL_WIDTH,
+        visible = basalt.computed(function() return settings_tab_state:get() == tab_index end)
+    })
 
+    
     local setting_value = settings.get(setting.internal_name)
 
     local label_column = setting_tab:addColumn({
