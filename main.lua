@@ -249,8 +249,49 @@ url_input_button:onClick(function ()
 end)
 
 
-song_frame:addLabel({
-    text = 'TESTING',
+local song_name_label = song_frame:addLabel({
+    text = 'song_name',
     y = 2
 })
+
+local progress_bar = song_frame:addProgressBar({
+    y = 4,
+    width = TERMINAL_WIDTH - MARGIN * 2,
+    alignSelf = "center",
+})
+local current_time_label = song_frame:addLabel({
+    text = 'current_time',
+    y = 5,
+    alignSelf = 'left'
+})
+local song_time_label = song_frame:addLabel({
+    text = 'song_time',
+    y = 5,
+    alignSelf = 'right'
+})
+
+local seek_left_button = song_frame:addButton({
+    text = '<<',
+    width = 3,
+    height = 1,
+    y = 6,
+    x = MARGIN
+})
+
+local seek_right_button = song_frame:addButton({
+    text = '>>',
+    width = 3,
+    height = 1,
+    y = 6,
+    x = TERMINAL_WIDTH - MARGIN - 3
+})
+
+local up_next_list = song_frame:addList({
+    y = 8,
+    width = TERMINAL_WIDTH - MARGIN * 2,
+    height = TERMINAL_HEIGHT - 8 - MARGIN,
+    alignSelf = "center"
+})
+
+
 basalt.run()
