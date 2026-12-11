@@ -221,7 +221,8 @@ end)
 local url_input_frame = player_tab:addFrame({
     visible = basalt.computed(function() return player_state:get() == "url_input" end),
     height = TERMINAL_HEIGHT - 1,
-    width = TERMINAL_WIDTH
+    width = TERMINAL_WIDTH,
+    background = MAIN_BACKGROUND_COLOR
 })
 
 local song_frame = player_tab:addFrame({
@@ -276,7 +277,7 @@ local song_name_label = song_frame:addLabel({
 local progress_bar = song_frame:addProgressBar({
     y = 4,
     width = TERMINAL_WIDTH - MARGIN * 2,
-    alignSelf = "center",
+    x = MARGIN
 })
 local current_time_label = song_frame:addLabel({
     text = 'current_time',
