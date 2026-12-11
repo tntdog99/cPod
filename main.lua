@@ -29,7 +29,7 @@ local SETTINGS_LIST = {
         description = "The url of the server used to download files",
         internal_name = 'cPod.server_url',
         type = 'string', -- used for the selection screen
-        setting_type = 'string', -- what it uses for settings.define
+        setting_type = 'number', -- what it uses for settings.define
         default = 'https://turtleserver.org/audio-player/'
     },
     {
@@ -37,7 +37,7 @@ local SETTINGS_LIST = {
         description = "The color of the main tab when active",
         internal_name = 'cPod.main_tab_color_primary',
         type = 'color',
-        setting_type = 'int',
+        setting_type = 'number',
         default = 'blue'
     },
     {
@@ -45,7 +45,7 @@ local SETTINGS_LIST = {
         description = "The color of the main tab when not active",
         internal_name = 'cPod.main_tab_color_secondary',
         type = 'color',
-        setting_type = 'int',
+        setting_type = 'number',
         default = 'lightGray'
     }
 }
