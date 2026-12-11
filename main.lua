@@ -17,19 +17,6 @@ local player_video_state = {
 }
 
 
-local function get_playlist_info(playlist_url)
-    local request_url = server_url .. 'read_videos?video_url=' .. utils.internet.url_encode(playlist_url)
-
-    local worked, response = utils.internet.get_safe(request_url)
-    if worked == false then
-        utils.internet.print_error(response)
-        return nil
-    end
-    local videos = response
-    response.close()
-    return textutils.unserializeJSON(videos)
-end
-
 
 
 local MARGIN = 2
@@ -97,6 +84,32 @@ end
 local MAIN_TAB_COLOR_PRIMARY = colors[settings.get('cPod.main_tab_color_primary')]
 local MAIN_TAB_COLOR_SECONDARY = colors[settings.get('cPod.main_tab_color_secondary')]
 local MAIN_BACKGROUND_COLOR = colors[settings.get('cPod.main_background_color')]
+
+local SERVER_URL = settings.get('cPod.server_url')
+
+
+
+local function get_playlist_info(playlist_url)
+    local request_url = SERVER_URL .. 'read_videos?video_url=' .. utils.internet.url_encode(playlist_url)
+
+    local worked, response = utils.internet.get_safe(request_url)
+    if worked == false then
+        utils.internet.print_error(response)
+        return nil
+    end
+    local videos = response
+    response.close()
+    return textutils.unserializeJSON(videos)
+end
+
+
+
+
+
+
+
+
+
 
 -- get main stuff set up
 local main_tabs = frame:addTabControl({
@@ -292,16 +305,19 @@ url_input_button:onClick(function ()
     -- TODO, download the audio from the youtube url and play it
 
     player_video_state.next_up = get_playlist_info(url)
-    for _, video in ipairs(player_video_state.next_up) do
-        local display = ''
-        for key, value in pairs(video) do
-            if key == 'title' then
-                display = value .. display
-            elseif key == 'duration' then
-                display = display .. ' - ' .. value
+
+    if player_video_state.next_up ~= nil then
+        for _, video in ipairs(player_video_state.next_up) do
+            local display = ''
+            for key, value in pairs(video) do
+                if key == 'title' then
+                    display = value .. display
+                elseif key == 'duration' then
+                    display = display .. ' - ' .. value
+                end
             end
+            up_next_list:addItem(display)
         end
-        up_next_list:addItem(display)
     end
 
     player_state:set("playing")
