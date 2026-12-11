@@ -230,7 +230,7 @@ local url_input_frame = player_tab:addFrame({
     background = MAIN_BACKGROUND_COLOR
 })
 
-local song_frame = player_tab:addFrame({ -- correct
+local song_frame = player_tab:addFrame({
     visible = basalt.computed(function() return player_state:get() == "playing" end),
     height = TERMINAL_HEIGHT - 1,
     width = TERMINAL_WIDTH - MARGIN,
@@ -273,27 +273,30 @@ url_input_button:onClick(function ()
 end)
 
 
-local song_name_label = song_frame:addLabel({ -- correct
+local song_name_label = song_frame:addLabel({
     text = 'song_name',
     y = 2,
-    background = MAIN_BACKGROUND_COLOR,
+    background = false,
 })
 
-local progress_bar = song_frame:addProgressBar({ -- correct
+local progress_bar = song_frame:addProgressBar({
     y = 4,
     width = song_frame.width,
 })
-local current_time_label = song_frame:addLabel({ -- correct
-    text = 'current_time',
+
+local time_progress_row = song_frame:addRow({
     y = 5,
-    alignSelf = 'left',
-    background = MAIN_BACKGROUND_COLOR,
+    width = song_frame.width,
+    justify = 'spaceBetween'
 })
-local song_time_label = song_frame:addLabel({
+
+local current_time_label = time_progress_row:addLabel({
+    text = 'current_time',
+    background = false,
+})
+local song_time_label = time_progress_row:addLabel({
     text = 'song_time',
-    y = 7, -- temp, should be 5 normally,shifted over to see how its aligned
-    alignSelf = 'right',
-    background = MAIN_BACKGROUND_COLOR,
+    background = false,
 })
 
 local playback_button_row = song_frame:addRow({
@@ -306,21 +309,21 @@ local seek_left_button = playback_button_row:addButton({
     text = '<<',
     width = 2,
     height = 1,
-    background = false,
+    background = MAIN_BACKGROUND_COLOR,
 })
 
 local pause_button = playback_button_row:addButton({
     text = '\16',
     width = 2,
     height = 1,
-    background = false
+    background = MAIN_BACKGROUND_COLOR
 })
 
 local seek_right_button = playback_button_row:addButton({
     text = '>>',
     width = 2,
     height = 1,
-    background = false,
+    background = MAIN_BACKGROUND_COLOR,
 })
 
 
