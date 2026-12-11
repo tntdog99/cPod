@@ -92,7 +92,7 @@ local settings_tab_state = basalt.state(1)
 
 local settings_column = settings_tab:addColumn({
     gap = 1,
-    width = 20,
+    width = TERMINAL_WIDTH,
     x = 1,
     y = 1
 })
