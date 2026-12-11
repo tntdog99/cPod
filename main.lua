@@ -123,7 +123,7 @@ local main_tabs = frame:addTabControl({
 
 
 
-local up_next_list
+local up_next_column
 
 
 local player_tab = main_tabs:addTab("Player")
@@ -304,10 +304,16 @@ url_input_button:onClick(function ()
 
     player_video_state.next_up = get_playlist_info(url)
 
+    up_next_column:clear()
     if player_video_state.next_up ~= nil then
         for _, video in ipairs(player_video_state.next_up) do
             local display = video.title .. ' - ' .. video.duration
-            up_next_list:addItem(display)
+            local song_button = up_next_column:addButton({
+                text = display,
+                height = 3
+            })
+
+
         end
     end
 
@@ -370,10 +376,9 @@ local seek_right_button = playback_button_row:addButton({
 
 
 
-up_next_list = song_frame:addList({
+up_next_column = song_frame:addColumn({
     y = 8,
     width = song_frame.width,
-    height = TERMINAL_HEIGHT - 8 - MARGIN,
     alignSelf = "center"
 })
 
