@@ -115,7 +115,8 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         height = TERMINAL_HEIGHT - 1,
         width = TERMINAL_WIDTH,
         visible = basalt.computed(function() return settings_tab_state:get() == tab_index end),
-        y = 2
+        y = 2,
+        background = MAIN_BACKGROUND_COLOR
     })
 
     
@@ -226,7 +227,8 @@ local url_input_frame = player_tab:addFrame({
 local song_frame = player_tab:addFrame({
     visible = basalt.computed(function() return player_state:get() == "playing" end),
     height = TERMINAL_HEIGHT - 1,
-    width = TERMINAL_WIDTH
+    width = TERMINAL_WIDTH,
+    background = MAIN_BACKGROUND_COLOR
 })
 
 
