@@ -276,7 +276,7 @@ local song_name_label = song_frame:addLabel({
 
 local progress_bar = song_frame:addProgressBar({
     y = 4,
-    width = TERMINAL_WIDTH - MARGIN * 2,
+    width = TERMINAL_WIDTH - (MARGIN * 2 - 1),
     x = MARGIN
 })
 local current_time_label = song_frame:addLabel({
