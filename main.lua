@@ -1,13 +1,36 @@
 local basalt = require('basalt')
 local taskmaster = require('taskmaster')
 local aukit = require('aukit')
-
+local utils = require('utils')
 
 local frame = basalt.getMainFrame()
 
 local TERMINAL_WIDTH, TERMINAL_HEIGHT = term.getSize()
 
 local player_state = basalt.state('url_input')
+
+local player_video_state = {
+    song_name = nil,
+    next_up = nil, -- holds the next up song urls
+    current_song_url = nil 
+
+}
+
+
+local function get_playlist_info(playlist_url)
+    local request_url = server_url .. 'read_videos?video_url=' .. utils.internet.url_encode(playlist_url)
+
+    local worked, response = utils.internet.get_safe(request_url)
+    if worked == false then
+        utils.internet.print_error(response)
+        return nil
+    end
+    local videos = response
+    response.close()
+    return textutils.unserializeJSON(videos)
+end
+
+
 
 local MARGIN = 2
 
@@ -268,6 +291,18 @@ url_input_button:onClick(function ()
 
     -- TODO, download the audio from the youtube url and play it
 
+    player_video_state.next_up = get_playlist_info(url)
+    for _, video in ipairs(player_video_state.next_up) do
+        local display = ''
+        for key, value in pairs(video) do
+            if key == 'title' then
+                display = value .. display
+            elseif key == 'duration' then
+                display = display .. ' - ' .. value
+            end
+        end
+        up_next_list:addItem(display)
+    end
 
     player_state:set("playing")
 end)
@@ -313,8 +348,8 @@ local seek_left_button = playback_button_row:addButton({
 })
 
 local pause_button = playback_button_row:addButton({
-    text = '\16',
-    width = 2,
+    text = ' \16',
+    width = 3,
     height = 1,
     background = MAIN_BACKGROUND_COLOR
 })

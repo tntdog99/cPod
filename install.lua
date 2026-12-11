@@ -13,7 +13,7 @@ end
 -- aukit
 
 if not fs.exists('aukit.lua') then
-    shell.run('wget https://github.com/MCJack123/AUKit/releases/download/1.9.1/aukit.min.lua')
+    shell.run('wget https://github.com/tntdog99/AUKit/releases/download/v1.10.0/aukit.min.lua')
     fs.move('aukit.min.lua', 'aukit.lua')
 end
 

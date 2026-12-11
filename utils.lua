@@ -3,8 +3,8 @@ local utils = {
 }
 
 
-function utils.internet.get_safe(url, headers)
-    local response, err, err_message = http.get(url, headers)
+function utils.internet.get_safe(url, headers, binary)
+    local response, err, err_message = http.get(url, headers, binary)
     if response then
         return true, response.readAll()
     else
