@@ -92,7 +92,7 @@ local settings_tab_state = basalt.state(1)
 
 local settings_dropdown = settings_tab:addDropdown({
     text = "Select setting",
-    width = TERMINAL_WIDTH - MARGIN,
+    width = TERMINAL_WIDTH,
     dropHeight = 5,
 })
 
@@ -107,7 +107,7 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         height = TERMINAL_HEIGHT - 1,
         width = TERMINAL_WIDTH,
         visible = basalt.computed(function() return settings_tab_state:get() == tab_index end),
-        y = 4
+        y = 2
     })
 
     
