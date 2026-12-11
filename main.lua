@@ -125,7 +125,7 @@ local main_tabs = frame:addTabControl({
 
 
 
-
+local up_next_list
 
 
 local player_tab = main_tabs:addTab("Player")
