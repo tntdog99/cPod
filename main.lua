@@ -250,7 +250,6 @@ local url_input_button = url_input_frame:addButton({
     width = 10,
     height = 1,
     y = 4,
-    background = MAIN_BACKGROUND_COLOR
 })
 
 url_input_button:onClick(function ()
@@ -276,7 +275,7 @@ local song_name_label = song_frame:addLabel({
 
 local progress_bar = song_frame:addProgressBar({
     y = 4,
-    width = TERMINAL_WIDTH - (MARGIN * 2 - 1),
+    width = TERMINAL_WIDTH - MARGIN,
     x = MARGIN
 })
 local current_time_label = song_frame:addLabel({
