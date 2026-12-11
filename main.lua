@@ -100,37 +100,36 @@ for _, setting in pairs(SETTINGS_LIST) do
 
     local setting_value = settings.get(setting.internal_name)
 
-    local column = setting_tab:addColumn({
+    local label_column = setting_tab:addColumn({
         gap = 1
     })
 
-    local setting_label = column:addLabel({
+    local setting_label = label_column:addLabel({
         text = "Current value: " .. tostring(setting_value),
         width = TERMINAL_WIDTH - MARGIN,
     })
 
-    local setting_description = column:addLabel({
+    local setting_description = label_column:addLabel({
         text = "Description: " .. setting.description,
         width = TERMINAL_WIDTH - MARGIN,
     })
 
-    local setting_type = column:addLabel({
+    local setting_type = label_column:addLabel({
         text = "Type: " .. setting.type,
         width = TERMINAL_WIDTH - MARGIN,
     })
     local setting_input
     if setting.type == 'string' then
-        setting_input = column:addInput({
+        setting_input = setting_tab:addInput({
             width = TERMINAL_WIDTH - MARGIN,
             placeholder = "Enter new value"
         })
     elseif setting.type == 'color' then
-        setting_input = column:addDropdown({
+        setting_input = setting_tab:addDropdown({
             width = TERMINAL_WIDTH - MARGIN,
             text = "Select color",
             dropHeight = 5,
         })
-        local color_values = {}
         for color_index, color in pairs(colors) do
             if type(color) == 'number' then
                 setting_input:addItem({
@@ -140,14 +139,19 @@ for _, setting in pairs(SETTINGS_LIST) do
             end
         end
     end
-    local setting_button = column:addButton({
+    local button_column = setting_tab:addColumn({
+        gap = 1
+    })
+
+
+    local setting_button = button_column:addButton({
         text = "Save",
         width = 10,
         height = 1,
         alignSelf = "center",
     })
 
-    local setting_reset_button = column:addButton({
+    local setting_reset_button = button_column:addButton({
         text = "Reset to default",
         width = 20,
         height = 1,
