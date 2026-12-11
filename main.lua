@@ -103,6 +103,7 @@ local settings_dropdown = settings_tab:addDropdown({
     width = TERMINAL_WIDTH,
     dropHeight = 5,
     dropBackground = colors.lightGray,
+    background = colors.lightGray,
 })
 
 -- add all the settings to the settings tab
@@ -229,7 +230,8 @@ local url_input_frame = player_tab:addFrame({
 local song_frame = player_tab:addFrame({
     visible = basalt.computed(function() return player_state:get() == "playing" end),
     height = TERMINAL_HEIGHT - 1,
-    width = TERMINAL_WIDTH,
+    width = TERMINAL_WIDTH - MARGIN * 2,
+    x = MARGIN,
     background = MAIN_BACKGROUND_COLOR
 })
 
@@ -271,14 +273,12 @@ end)
 local song_name_label = song_frame:addLabel({
     text = 'song_name',
     y = 2,
-    x = MARGIN,
     background = MAIN_BACKGROUND_COLOR,
 })
 
 local progress_bar = song_frame:addProgressBar({
     y = 4,
     width = TERMINAL_WIDTH - MARGIN,
-    x = MARGIN
 })
 local current_time_label = song_frame:addLabel({
     text = 'current_time',
@@ -298,7 +298,6 @@ local seek_left_button = song_frame:addButton({
     width = 3,
     height = 1,
     y = 6,
-    x = MARGIN,
     background = MAIN_BACKGROUND_COLOR,
 })
 
@@ -307,13 +306,13 @@ local seek_right_button = song_frame:addButton({
     width = 3,
     height = 1,
     y = 6,
-    x = TERMINAL_WIDTH - MARGIN,
     background = MAIN_BACKGROUND_COLOR,
+    alignSelf = 'right'
 })
 
 local up_next_list = song_frame:addList({
     y = 8,
-    width = TERMINAL_WIDTH - MARGIN * 2,
+    width = song_frame.width,
     height = TERMINAL_HEIGHT - 8 - MARGIN,
     alignSelf = "center"
 })
