@@ -180,6 +180,7 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         width = 10,
         height = 1,
         alignSelf = "center",
+        background = colors.lightGray,
     })
 
     local setting_reset_button = button_column:addButton({
@@ -230,7 +231,7 @@ local url_input_frame = player_tab:addFrame({
 local song_frame = player_tab:addFrame({
     visible = basalt.computed(function() return player_state:get() == "playing" end),
     height = TERMINAL_HEIGHT - 1,
-    width = TERMINAL_WIDTH - MARGIN * 2,
+    width = TERMINAL_WIDTH - MARGIN,
     x = MARGIN,
     background = MAIN_BACKGROUND_COLOR
 })
@@ -270,7 +271,7 @@ url_input_button:onClick(function ()
 end)
 
 
-local song_name_label = song_frame:addLabel({
+local song_name_label = song_frame:addLabel({ -- correct
     text = 'song_name',
     y = 2,
     background = MAIN_BACKGROUND_COLOR,
@@ -280,7 +281,7 @@ local progress_bar = song_frame:addProgressBar({
     y = 4,
     width = TERMINAL_WIDTH - MARGIN,
 })
-local current_time_label = song_frame:addLabel({
+local current_time_label = song_frame:addLabel({ -- correct
     text = 'current_time',
     y = 5,
     alignSelf = 'left',
