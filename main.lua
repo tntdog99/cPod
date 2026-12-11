@@ -127,7 +127,7 @@ for _, setting in pairs(SETTINGS_LIST) do
     elseif setting.type == 'color' then
         setting_input = column:addDropdown({
             width = TERMINAL_WIDTH - MARGIN,
-            placeholder = "Select color",
+            text = "Select color",
             dropHeight = 5,
         })
         local color_values = {}
