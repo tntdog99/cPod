@@ -11,12 +11,6 @@ local player_state = basalt.state('url_input')
 
 local MARGIN = 2
 
--- get main stuff set up
-local main_tabs = frame:addTabControl({
-    width = TERMINAL_WIDTH,
-    height = TERMINAL_HEIGHT
-})
-
 
 
 
@@ -36,6 +30,20 @@ local SETTINGS_LIST = {
         internal_name = 'cPod.server_url',
         type = 'string',
         default = 'https://turtleserver.org/audio-player/'
+    },
+    {
+        display_name = 'Main tab color primary',
+        description = "The color of the main tab when active",
+        internal_name = 'cPod.main_tab_color_primary',
+        type = 'color',
+        default = 'blue'
+    },
+    {
+        display_name = 'Main tab color secondary',
+        description = "The color of the main tab when not active",
+        internal_name = 'cPod.main_tab_color_secondary',
+        type = 'color',
+        default = 'lightGray'
     }
 }
 
@@ -50,6 +58,29 @@ for _, setting in pairs(SETTINGS_LIST) do
         }
     )
 end
+
+
+local MAIN_TAB_COLOR_PRIMARY = colors[settings.get('cPod.main_tab_color_primary')]
+local MAIN_TAB_COLOR_SECONDARY = colors[settings.get('cPod.main_tab_color_secondary')]
+
+
+-- get main stuff set up
+local main_tabs = frame:addTabControl({
+    width = TERMINAL_WIDTH,
+    height = TERMINAL_HEIGHT,
+    activeBackground = MAIN_TAB_COLOR_PRIMARY,
+    background = MAIN_TAB_COLOR_SECONDARY,
+    headerBackground = MAIN_TAB_COLOR_SECONDARY,
+    
+})
+
+
+
+
+
+
+
+
 local player_tab = main_tabs:addTab("Player")
 
 local settings_tab = main_tabs:addTab("Settings")
@@ -84,12 +115,28 @@ for _, setting in pairs(SETTINGS_LIST) do
         text = "Type: " .. setting.type,
         width = TERMINAL_WIDTH - MARGIN,
     })
-
-    local setting_input = column:addInput({
-        width = TERMINAL_WIDTH - MARGIN,
-        placeholder = "Enter new value"
-    })
-
+    local setting_input
+    if setting.type == 'string' then
+        setting_input = column:addInput({
+            width = TERMINAL_WIDTH - MARGIN,
+            placeholder = "Enter new value"
+        })
+    elseif setting.type == 'color' then
+        setting_input = column:addDropdown({
+            width = TERMINAL_WIDTH - MARGIN,
+            placeholder = "Select color",
+            dropHeight = 5,
+        })
+        local color_values = {}
+        for color_index, color in pairs(colors) do
+            if type(color) == 'number' then
+                setting_input:addItem({
+                    text = color,
+                    value = color_index
+                })
+            end
+        end
+    end
     local setting_button = column:addButton({
         text = "Save",
         width = 10,
@@ -106,7 +153,16 @@ for _, setting in pairs(SETTINGS_LIST) do
     })
 
     setting_button:onClick(function ()
-        local new_value = setting_input:getText()
+        local new_value
+        if setting.type == 'string' then
+            new_value = setting_input:getText()
+        elseif setting.type == 'color' then
+            local selected_item = setting_input:getSelectedItem()
+            if selected_item == nil then
+                return
+            end
+            new_value = selected_item.value
+        end
         settings.set(setting.internal_name, new_value)
         setting_label:setText("Current value: " .. tostring(new_value))
     end)
