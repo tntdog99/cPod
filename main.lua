@@ -46,7 +46,7 @@ local SETTINGS_LIST = {
         internal_name = 'cPod.main_tab_color_secondary',
         type = 'color',
         setting_type = 'string',
-        default = 'gray'
+        default = 'black'
     },
     {
         display_name = 'Main background color',
@@ -102,8 +102,9 @@ local settings_dropdown = settings_tab:addDropdown({
     text = "Select setting",
     width = TERMINAL_WIDTH,
     dropHeight = 5,
-    dropBackground = colors.lightGray,
-    background = colors.lightGray,
+    dropBackground = colors.gray,
+    background = colors.gray,
+    y = 2
 })
 
 -- add all the settings to the settings tab
@@ -117,7 +118,7 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         height = TERMINAL_HEIGHT - 1,
         width = TERMINAL_WIDTH,
         visible = basalt.computed(function() return settings_tab_state:get() == tab_index end),
-        y = 2,
+        y = 3,
         background = MAIN_BACKGROUND_COLOR
     })
 
@@ -151,7 +152,8 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
     if setting.type == 'string' then
         setting_input = label_column:addInput({
             width = TERMINAL_WIDTH - MARGIN,
-            placeholder = "Enter new value"
+            placeholder = "Enter new value",
+            foreground = colors.white
         })
     elseif setting.type == 'color' then
         setting_input = label_column:addDropdown({
@@ -180,7 +182,7 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         width = 10,
         height = 1,
         alignSelf = "center",
-        background = colors.lightGray,
+        background = colors.gray,
     })
 
     local setting_reset_button = button_column:addButton({
@@ -228,7 +230,7 @@ local url_input_frame = player_tab:addFrame({
     background = MAIN_BACKGROUND_COLOR
 })
 
-local song_frame = player_tab:addFrame({
+local song_frame = player_tab:addFrame({ -- correct
     visible = basalt.computed(function() return player_state:get() == "playing" end),
     height = TERMINAL_HEIGHT - 1,
     width = TERMINAL_WIDTH - MARGIN,
@@ -277,9 +279,9 @@ local song_name_label = song_frame:addLabel({ -- correct
     background = MAIN_BACKGROUND_COLOR,
 })
 
-local progress_bar = song_frame:addProgressBar({
+local progress_bar = song_frame:addProgressBar({ -- correct
     y = 4,
-    width = TERMINAL_WIDTH - MARGIN,
+    width = song_frame.width,
 })
 local current_time_label = song_frame:addLabel({ -- correct
     text = 'current_time',
@@ -289,27 +291,39 @@ local current_time_label = song_frame:addLabel({ -- correct
 })
 local song_time_label = song_frame:addLabel({
     text = 'song_time',
-    y = 7,
+    y = 7, -- temp, should be 5 normally,shifted over to see how its aligned
     alignSelf = 'right',
     background = MAIN_BACKGROUND_COLOR,
 })
 
-local seek_left_button = song_frame:addButton({
-    text = '<<',
-    width = 3,
-    height = 1,
+local playback_button_row = song_frame.addRow({
     y = 6,
-    background = MAIN_BACKGROUND_COLOR,
+    justify = 'spaceBetween'
 })
 
-local seek_right_button = song_frame:addButton({
-    text = '>>',
-    width = 3,
+
+local seek_left_button = playback_button_row:addButton({
+    text = '<<',
+    width = 2,
     height = 1,
-    y = 6,
-    background = MAIN_BACKGROUND_COLOR,
-    alignSelf = 'right'
+    background = false,
 })
+
+local pause_button = playback_button_row.addButton({
+    text = '\10',
+    width = 2,
+    height = 1,
+    background = false
+})
+
+local seek_right_button = playback_button_row:addButton({
+    text = '>>',
+    width = 2,
+    height = 1,
+    background = false,
+})
+
+
 
 local up_next_list = song_frame:addList({
     y = 8,
