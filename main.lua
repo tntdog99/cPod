@@ -310,7 +310,7 @@ local seek_left_button = playback_button_row:addButton({
 })
 
 local pause_button = playback_button_row:addButton({
-    text = '\10',
+    text = '\16',
     width = 2,
     height = 1,
     background = false
