@@ -185,12 +185,15 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
             new_value = selected_item.value
         end
         settings.set(setting.internal_name, new_value)
+        settings.save()
         setting_label:setText("Current value: " .. tostring(new_value))
     end)
     
     setting_reset_button:onClick(function ()
         settings.set(setting.internal_name, setting.default)
+        settings.save()
         setting_label:setText("Current value: " .. tostring(setting.default))
+        
     end)
         
 end
