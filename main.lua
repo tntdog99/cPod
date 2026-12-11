@@ -101,8 +101,12 @@ local function get_playlist_info(playlist_url)
 end
 
 
-
-
+local function clear_object(object)
+    local objects = object:getChildren()
+    for _, child in ipairs(objects) do
+        object:removeChild(child)
+    end
+end
 
 
 
@@ -304,7 +308,7 @@ url_input_button:onClick(function ()
 
     player_video_state.next_up = get_playlist_info(url)
 
-    up_next_column:clear()
+    clear_object(up_next_column)
     if player_video_state.next_up ~= nil then
         for _, video in ipairs(player_video_state.next_up) do
             local display = video.title .. ' - ' .. video.duration
@@ -379,7 +383,7 @@ local seek_right_button = playback_button_row:addButton({
 up_next_column = song_frame:addColumn({
     y = 8,
     width = song_frame.width,
-    alignSelf = "center"
+    alignSelf = "center",
 })
 
 
