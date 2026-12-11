@@ -296,7 +296,7 @@ local song_time_label = song_frame:addLabel({
     background = MAIN_BACKGROUND_COLOR,
 })
 
-local playback_button_row = song_frame.addRow({
+local playback_button_row = song_frame:addRow({
     y = 6,
     justify = 'spaceBetween'
 })
