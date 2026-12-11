@@ -46,7 +46,7 @@ local SETTINGS_LIST = {
         internal_name = 'cPod.main_tab_color_secondary',
         type = 'color',
         setting_type = 'string',
-        default = 'lightGray'
+        default = 'gray'
     },
     {
         display_name = 'Main background color',
@@ -102,6 +102,7 @@ local settings_dropdown = settings_tab:addDropdown({
     text = "Select setting",
     width = TERMINAL_WIDTH,
     dropHeight = 5,
+    dropBackground = colors.lightGray,
 })
 
 -- add all the settings to the settings tab
@@ -270,6 +271,7 @@ end)
 local song_name_label = song_frame:addLabel({
     text = 'song_name',
     y = 2,
+    x = MARGIN,
     background = MAIN_BACKGROUND_COLOR,
 })
 
@@ -286,7 +288,7 @@ local current_time_label = song_frame:addLabel({
 })
 local song_time_label = song_frame:addLabel({
     text = 'song_time',
-    y = 5,
+    y = 7,
     alignSelf = 'right',
     background = MAIN_BACKGROUND_COLOR,
 })
