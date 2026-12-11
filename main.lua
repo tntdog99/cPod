@@ -107,6 +107,7 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         height = TERMINAL_HEIGHT - 1,
         width = TERMINAL_WIDTH,
         visible = basalt.computed(function() return settings_tab_state:get() == tab_index end),
+        y = 4
     })
 
     
