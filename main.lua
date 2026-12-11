@@ -120,12 +120,12 @@ for _, setting in pairs(SETTINGS_LIST) do
     })
     local setting_input
     if setting.type == 'string' then
-        setting_input = setting_tab:addInput({
+        setting_input = label_column:addInput({
             width = TERMINAL_WIDTH - MARGIN,
             placeholder = "Enter new value"
         })
     elseif setting.type == 'color' then
-        setting_input = setting_tab:addDropdown({
+        setting_input = label_column:addDropdown({
             width = TERMINAL_WIDTH - MARGIN,
             text = "Select color",
             dropHeight = 5,
