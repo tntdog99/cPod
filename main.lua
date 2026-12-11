@@ -90,14 +90,7 @@ local settings_tab = main_tabs:addTab("Settings")
 
 local settings_tab_state = basalt.state(1)
 
-local settings_column = settings_tab:addColumn({
-    gap = 1,
-    width = TERMINAL_WIDTH,
-    x = 1,
-    y = 1
-})
-
-local settings_dropdown = settings_column:addDropdown({
+local settings_dropdown = settings_tab:addDropdown({
     text = "Select setting",
     width = TERMINAL_WIDTH - MARGIN,
     dropHeight = 5,
@@ -110,10 +103,10 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         text = setting.display_name,
         value = tab_index
     })
-    local setting_tab = settings_column:addFrame({
+    local setting_tab = settings_tab:addFrame({
         height = TERMINAL_HEIGHT - 1,
         width = TERMINAL_WIDTH,
-        visible = basalt.computed(function() return settings_tab_state:get() == tab_index end)
+        visible = basalt.computed(function() return settings_tab_state:get() == tab_index end),
     })
 
     
@@ -200,6 +193,12 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
     end)
         
 end
+
+
+settings_dropdown:onSelect(function(self, index)
+    settings_tab_state:set(index)
+end)
+
 local url_input_frame = player_tab:addFrame({
     visible = basalt.computed(function() return player_state:get() == "url_input" end),
     height = TERMINAL_HEIGHT - 1,
