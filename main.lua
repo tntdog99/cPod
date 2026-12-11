@@ -314,7 +314,8 @@ url_input_button:onClick(function ()
             local display = video.title .. ' - ' .. video.duration
             local song_button = up_next_column:addButton({
                 text = display,
-                height = 3
+                height = 3,
+                width = basalt.fill()
             })
 
 
