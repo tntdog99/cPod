@@ -157,12 +157,24 @@ local function chunker()
     return data
 end
 
+local function seek_to(player, time)
+    player:seek(time)
+    if not player.isPaused then
+        player.lastPlayback = {
+            time = os.epoch('utc'),
+            pos = math.floor(player.position * 48000) + 1
+        }
+        os.queueEvent('speaker_audio_empty', peripheral.getName(speaker))
+    end
+end
+
 local function seek_rel(seconds)
     pcall(function (seconds)
         local time = player_video_state.player_task:livePosition()
-        local is_paused = player_video_state.player_task.isPaused
+        
         local new_time = math.max(0, time + seconds)
         if new_time < player_video_state.player_task.min_position then
+            local is_paused = player_video_state.player_task.isPaused
             local volume = player_video_state.player_task.volume
             local hdr = player_video_state.player_task.hdr
             player_video_state.player_task:stop()
@@ -174,20 +186,14 @@ local function seek_rel(seconds)
                 hdr = hdr,
                 speaker
             })
-            player_video_state.player_task:seek(new_time)
+            seek_to(player_video_state.player_task, new_time)
             if is_paused then
                 player_video_state.player_task:pause()
             else
                 player_video_state.player_task:play()
             end
         elseif new_time < player_video_state.current_song.duration then
-            player_video_state.player_task:pause()
-            player_video_state.player_task:seek(new_time)
-            if is_paused then
-                player_video_state.player_task:pause()
-            else
-                player_video_state.player_task:play()
-            end
+            seek_to(player_video_state.player_task, new_time)
         end
         
     end, seconds)
