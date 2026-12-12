@@ -311,13 +311,19 @@ url_input_button:onClick(function ()
     clear_object(up_next_column)
     if player_video_state.next_up ~= nil then
         for _, video in ipairs(player_video_state.next_up) do
-            local display = video.title .. ' - \n' .. video.duration
-            local song_button = up_next_column:addButton({
-                text = display,
-                height = 3,
-                width = basalt.fill()
+            local display = video.title .. ' - ' .. video.duration
+            local list_row = up_next_column:addRow({
+            height = 3,
+            width = basalt.fill()
             })
-
+            local play_next_button = list_row:addButton({
+                text = '>',
+                height = 3,
+                width = 3
+            })
+            local next_label = list_row:addLabel({
+                text = display,
+            })
 
         end
     end
