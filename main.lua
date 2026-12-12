@@ -164,7 +164,10 @@ local function seek_to(player, time)
             time = os.epoch('utc'),
             pos = math.floor(player.position * 48000) + 1
         }
-        os.queueEvent('speaker_audio_empty', peripheral.getName(speaker))
+        loop:addTask(function()
+            sleep(0.1)
+            os.queueEvent('speaker_audio_empty', peripheral.getName(speaker))
+        end)
     end
 end
 
