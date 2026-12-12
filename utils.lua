@@ -46,6 +46,7 @@ function utils.time.format_time(time, max_time)
     else
         return string.format("%d", seconds)
     end
+    return 'ERR'
 end
 
 return utils
