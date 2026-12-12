@@ -30,4 +30,21 @@ function utils.internet.url_encode(str)
     return str
 end
 
+function utils.time.format_time(time, max_time)
+    if max_time == nil then
+        max_time = time
+    end
+    local hours = math.floor(time / 3600)
+    local minutes = math.floor((time % 3600) / 60)
+    local seconds = math.floor(time % 60)
+
+    if max_time >= 3600 then
+        return string.format("%d:%02d:%02d", hours, minutes, seconds)
+    elseif max_time >= 60 then
+        return string.format("%d:%02d", minutes, seconds)
+    else
+        return string.format("%d", seconds)
+    end
+end
+
 return utils

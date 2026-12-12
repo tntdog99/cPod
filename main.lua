@@ -12,7 +12,7 @@ local player_state = basalt.state('url_input')
 local player_video_state = {
     song_name = nil,
     next_up = nil, -- holds the next up song urls
-    current_song_url = nil 
+    current_song = nil 
 
 }
 
@@ -87,7 +87,9 @@ local MAIN_BACKGROUND_COLOR = colors[settings.get('cPod.main_background_color')]
 
 local SERVER_URL = settings.get('cPod.server_url')
 
-
+local up_next_column
+local current_time_label
+local song_time_label
 
 local function get_playlist_info(playlist_url)
     local request_url = SERVER_URL .. 'read_videos?video_url=' .. utils.internet.url_encode(playlist_url)
@@ -108,7 +110,47 @@ local function clear_object(object)
     end
 end
 
+local function change_video(new_url)
+    
+    local next_up = get_playlist_info(new_url)
 
+    player_video_state.current_song = next_up[1]
+
+    -- remove the first video from the list, as that is the current one that should be playings
+    player_video_state.next_up = {table.unpack(next_up, 2)}
+
+    clear_object(up_next_column)
+    if player_video_state.next_up ~= nil then
+        for _, video in ipairs(player_video_state.next_up) do
+            local display = video.title
+            local list_row = up_next_column:addRow({
+            height = 3,
+            width = basalt.fill()
+            })
+            local play_next_button = list_row:addButton({
+                text = '>',
+                height = basalt.fill(),
+                width = 3
+            })
+            list_row:addLabel({
+                background = colours.lightGrey,
+                text = ' ',
+                width = 1,
+                height = basalt.fill(),
+            })
+            local next_label = list_row:addLabel({
+                text = display,
+                background = colors.gray,
+                height = basalt.fill(),
+                width = basalt.fill()
+            })
+
+        end
+    end
+    local song_duration = player_video_state.current_song.duration
+    current_time_label:setText(utils.time.format_time(0, song_duration))
+    song_time_label.setText(utils.time.format_time(song_duration, song_duration))
+end
 
 
 
@@ -126,10 +168,6 @@ local main_tabs = frame:addTabControl({
 
 
 
-
-local up_next_column
-
-
 local player_tab = main_tabs:addTab("Player")
 
 local settings_tab = main_tabs:addTab("Settings")
@@ -144,6 +182,7 @@ local settings_dropdown = settings_tab:addDropdown({
     background = colors.gray,
     y = 2
 })
+
 
 -- add all the settings to the settings tab
 
@@ -306,36 +345,7 @@ url_input_button:onClick(function ()
 
     -- TODO, download the audio from the youtube url and play it
 
-    player_video_state.next_up = get_playlist_info(url)
-
-    clear_object(up_next_column)
-    if player_video_state.next_up ~= nil then
-        for _, video in ipairs(player_video_state.next_up) do
-            local display = video.title .. ' - ' .. video.duration
-            local list_row = up_next_column:addRow({
-            height = 3,
-            width = basalt.fill()
-            })
-            local play_next_button = list_row:addButton({
-                text = '>',
-                height = basalt.fill(),
-                width = 3
-            })
-            list_row:addLabel({
-                background = colours.lightGrey,
-                text = ' ',
-                width = 1,
-                height = basalt.fill(),
-            })
-            local next_label = list_row:addLabel({
-                text = display,
-                background = colors.gray,
-                height = basalt.fill(),
-                width = basalt.fill()
-            })
-
-        end
-    end
+    change_video(url)
 
     player_state:set("playing")
 end)
