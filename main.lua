@@ -469,7 +469,7 @@ local seek_left_button = playback_button_row:addButton({
     background = MAIN_BACKGROUND_COLOR,
 })
 local pause_button = playback_button_row:addButton({
-    text = ' ||',
+    text = '||',
     width = 3,
     height = 1,
     background = MAIN_BACKGROUND_COLOR
@@ -492,9 +492,11 @@ pause_button:onClick(function ()
         local is_paused = player_video_state.player_task.isPaused
         if is_paused then
             player_video_state.player_task:play()
+            os.queueEvent('aukit.resume')
             pause_button:setText('||')
         else
             player_video_state.player_task:pause()
+            os.queueEvent('speaker_audio_empty', peripheral.getName(speaker))
             pause_button:setText('\16')
         end
     end)
@@ -537,6 +539,10 @@ loop:addTask(function ()
                         change_video(next_song)
                     end
                 end
+            else
+                local play_time = player_video_state.player_task.livePosition()
+                current_time_label:setText(play_time)
+                progress_bar:setProgress((play_time/player_video_state.current_song.duration)*100)
             end
         end
     end
