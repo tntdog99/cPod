@@ -541,7 +541,7 @@ loop:addTask(function ()
                 end
             else
                 local play_time = player_video_state.player_task:livePosition()
-                current_time_label:setText(play_time)
+                current_time_label:setText(utils.time.format_time(play_time, player_video_state.current_song.duration))
                 progress_bar:setProgress((play_time/player_video_state.current_song.duration)*100)
             end
         end
