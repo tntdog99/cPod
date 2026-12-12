@@ -3,32 +3,41 @@ local taskmaster = require('taskmaster')
 local aukit = require('aukit')
 local utils = require('utils')
 
+local loop = taskmaster()
+
 local frame = basalt.getMainFrame()
 
 local TERMINAL_WIDTH, TERMINAL_HEIGHT = term.getSize()
 
+local MARGIN = 2
+
 local player_state = basalt.state('url_input')
+
+local speaker = peripheral.find('speaker')
+
 
 local player_video_state = {
     song_name = nil,
     next_up = nil, -- holds the next up song urls
-    current_song = nil 
-
+    current_song = nil,
+    player_task = nil,
+    chunk_index = 1,
+    input_url = nil
 }
 
+local function reset_video_state()
+    local old_player = player_video_state.player_task
+    if old_player then pcall(old_player.stop, old_player) end
+    for key, _ in pairs(player_video_state) do
+        player_video_state[key] = nil
+    end
+    player_video_state.chunk_index = 1
+end
 
 
 
-local MARGIN = 2
 
 
-
-
--- TODO, make player menu.
-    -- TODO line 147
-    -- TODO line 158
-
--- TODO add more customization options to the settings menu
 
 -- displayed settings that can be changed in the menu
 
@@ -65,7 +74,23 @@ local SETTINGS_LIST = {
         type = 'color',
         setting_type = 'string',
         default = 'black'
-    }
+    },
+    {
+        display_name = 'Chunk length',
+        description = "The length of a chunk in seconds, this normally shouldnt be changed",
+        internal_name = 'cPod.chunk_length',
+        type = 'string',
+        setting_type = 'number',
+        default = 5
+    },
+    {
+        display_name = 'Seek skip',
+        description = "The amount of time that seek skips in seconds",
+        internal_name = 'cPod.seek_skip',
+        type = 'string',
+        setting_type = 'number',
+        default = 5
+    },
 }
 
 
@@ -84,7 +109,8 @@ end
 local MAIN_TAB_COLOR_PRIMARY = colors[settings.get('cPod.main_tab_color_primary')]
 local MAIN_TAB_COLOR_SECONDARY = colors[settings.get('cPod.main_tab_color_secondary')]
 local MAIN_BACKGROUND_COLOR = colors[settings.get('cPod.main_background_color')]
-
+local CHUNK_LENGTH = tonumber(settings.get('cPod.chunk_length'))
+local SEEK_SKIP = tonumber(settings.get('cPod.seek_skip'))
 local SERVER_URL = settings.get('cPod.server_url')
 
 local up_next_column
@@ -101,6 +127,65 @@ local function get_playlist_info(playlist_url)
         return nil
     end
     return textutils.unserializeJSON(response)
+end
+
+local function get_next_url(current_video_url)
+    local request_url = SERVER_URL .. 'next_url?video_url=' .. utils.internet.url_encode(current_video_url)
+
+    local worked, response = utils.internet.get_safe(request_url)
+    if worked == false then
+        utils.internet.print_error(response)
+        return nil
+    end
+    return textutils.unserializeJSON(response)
+end
+
+local function download_chunk(url, chunk_stuff)
+    local request_url = SERVER_URL .. 'chunk_download?video_url=' .. utils.internet.url_encode(url) ..'&start_time='..chunk_stuff[1]..'&end_time='..chunk_stuff[2]
+
+    local worked, response = utils.internet.get_safe(request_url, nil, true)
+    if worked == false then
+        return nil
+    end
+    return response
+end
+
+local function chunker()
+    local chunk_index = player_video_state.chunk_index
+    local data = download_chunk(player_video_state.current_song.url, {chunk_index*CHUNK_LENGTH-CHUNK_LENGTH, chunk_index*CHUNK_LENGTH})
+    player_video_state.chunk_index = chunk_index + 1
+    return data
+end
+
+local function seek_rel(seconds)
+    pcall(function (seconds)
+        local time = player_video_state.player_task:livePosition()
+        local new_time = math.max(0, time + seconds)
+        if new_time < player_video_state.player_task.min_position then
+            local is_paused = player_video_state.player_task.isPaused
+            local volume = player_video_state.player_task.volume
+            local hdr = player_video_state.player_task.hdr
+            player_video_state.player_task:stop()
+            player_video_state.chunk_index = 1
+            player_video_state.player_task = aukit.player({
+                loop = loop,
+                callback = aukit.stream.dfpwm(chunker, 48000),
+                volume = volume,
+                hdr = hdr,
+                speaker
+            })
+            player_video_state.player_task:seek(new_time)
+            if is_paused then
+                player_video_state.player_task:pause()
+            else
+                player_video_state.player_task:play()
+            end
+        elseif new_time < player_video_state.current_song.duration then
+            player_video_state.player_task:seek(new_time)
+        end
+        
+    end, seconds)
+    
 end
 
 
@@ -276,6 +361,9 @@ for tab_index, setting in pairs(SETTINGS_LIST) do
         local new_value
         if setting.type == 'string' then
             new_value = setting_input:getText()
+            if setting.setting_type == 'number' then
+                new_value = tonumber(new_value)
+            end
         elseif setting.type == 'color' then
             local selected_item = setting_input:getSelectedItem()
             if selected_item == nil then
@@ -336,19 +424,14 @@ local url_input_button = url_input_frame:addButton({
     height = 1,
     y = 4,
 })
-
 url_input_button:onClick(function ()
     local url = url_input_element:getText()
     if url == "" then
         return
     end
 
-    -- TODO, validate the url is a valid youtube url
-
-    -- TODO, download the audio from the youtube url and play it
-
     change_video(url)
-
+    player_video_state.input_url = url
     player_state:set("playing")
 end)
 
@@ -358,18 +441,15 @@ song_name_label = song_frame:addLabel({
     y = 2,
     background = false,
 })
-
 local progress_bar = song_frame:addProgressBar({
     y = 4,
     width = song_frame.width,
 })
-
 local time_progress_row = song_frame:addRow({
     y = 5,
     width = song_frame.width,
     justify = 'spaceBetween'
 })
-
 current_time_label = time_progress_row:addLabel({
     text = 'current_time',
     background = false,
@@ -378,22 +458,18 @@ song_time_label = time_progress_row:addLabel({
     text = 'song_time',
     background = false,
 })
-
 local playback_button_row = song_frame:addRow({
     y = 6,
     justify = 'spaceBetween'
 })
-
-
 local seek_left_button = playback_button_row:addButton({
     text = '<<',
     width = 2,
     height = 1,
     background = MAIN_BACKGROUND_COLOR,
 })
-
 local pause_button = playback_button_row:addButton({
-    text = ' \16',
+    text = ' ||',
     width = 3,
     height = 1,
     background = MAIN_BACKGROUND_COLOR
@@ -405,8 +481,24 @@ local seek_right_button = playback_button_row:addButton({
     height = 1,
     background = MAIN_BACKGROUND_COLOR,
 })
-
-
+seek_right_button:onClick(function ()
+    seek_rel(SEEK_SKIP)
+end)
+seek_left_button:onClick(function ()
+    seek_rel(-SEEK_SKIP)
+end)
+pause_button:onClick(function ()
+    pcall(function ()
+        local is_paused = player_video_state.player_task.isPaused
+        if is_paused then
+            player_video_state.player_task:play()
+            pause_button:setText('||')
+        else
+            player_video_state.player_task:pause()
+            pause_button:setText('\16')
+        end
+    end)
+end)
 
 up_next_column = song_frame:addColumn({
     y = 8,
@@ -414,5 +506,41 @@ up_next_column = song_frame:addColumn({
     alignSelf = "center",
 })
 
+loop:addTask(basalt.run)
+loop:addTask(function ()
+    -- manages restarting the player on end of songs
+    while true do
+        os.pullEvent()        
+        if player_state:get() == 'playing' then        
+            if player_video_state.player_task == nil then
+                -- player is stopped, start playing the current song
+                player_video_state.player_task = aukit.player({
+                    loop = loop,
+                    callback = aukit.stream.dfpwm(chunker, 48000),
+                    volume = 1,
+                    hdr = true,
+                    speaker,
+                })
+                
+            elseif player_video_state.player_task.playerTask == nil then
+                -- song is over, if there isnt a next song stop, if there is stop the player and update the list to the next song
+                if player_video_state.next_up ~= nil then
+                    if #player_video_state.next_up == 0 then
+                        -- stop the player and shit
+                        reset_video_state()
+                        player_state:set("url_input")
+                    else
+                        -- get the next song ready
+                        local next_song = get_next_url(player_video_state.input_url)
+                        reset_video_state()
+                        player_video_state.input_url = next_song
+                        change_video(next_song)
+                    end
+                end
+            end
+        end
+    end
 
-basalt.run()
+
+end)
+loop:run()
