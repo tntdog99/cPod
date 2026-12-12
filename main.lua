@@ -321,10 +321,17 @@ url_input_button:onClick(function ()
                 height = basalt.fill(),
                 width = 3
             })
+            list_row:addLabel({
+                background = colours.lightGrey,
+                text = ' ',
+                width = 1,
+                height = basalt.fill(),
+            })
             local next_label = list_row:addLabel({
                 text = display,
-                background = colors.lightGray,
-                height = basalt.fill()
+                background = colors.gray,
+                height = basalt.fill(),
+                width = basalt.fill()
             })
 
         end
