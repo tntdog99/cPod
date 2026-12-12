@@ -90,6 +90,7 @@ local SERVER_URL = settings.get('cPod.server_url')
 local up_next_column
 local current_time_label
 local song_time_label
+local song_name_label
 
 local function get_playlist_info(playlist_url)
     local request_url = SERVER_URL .. 'read_videos?video_url=' .. utils.internet.url_encode(playlist_url)
@@ -351,7 +352,7 @@ url_input_button:onClick(function ()
 end)
 
 
-local song_name_label = song_frame:addLabel({
+song_name_label = song_frame:addLabel({
     text = 'song_name',
     y = 2,
     background = false,
@@ -368,11 +369,11 @@ local time_progress_row = song_frame:addRow({
     justify = 'spaceBetween'
 })
 
-local current_time_label = time_progress_row:addLabel({
+current_time_label = time_progress_row:addLabel({
     text = 'current_time',
     background = false,
 })
-local song_time_label = time_progress_row:addLabel({
+song_time_label = time_progress_row:addLabel({
     text = 'song_time',
     background = false,
 })
