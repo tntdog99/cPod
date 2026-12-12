@@ -150,7 +150,7 @@ local function change_video(new_url)
     end
     local song_duration = player_video_state.current_song.duration
     current_time_label:setText(utils.time.format_time(0, song_duration))
-    song_time_label.setText(utils.time.format_time(song_duration, song_duration))
+    song_time_label.setText('awdw') -- utils.time.format_time(song_duration, song_duration)
 end
 
 
