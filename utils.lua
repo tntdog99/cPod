@@ -1,5 +1,6 @@
 local utils = {
-    internet = {}
+    internet = {},
+    time = {}
 }
 
 
