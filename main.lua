@@ -318,11 +318,13 @@ url_input_button:onClick(function ()
             })
             local play_next_button = list_row:addButton({
                 text = '>',
-                height = 3,
+                height = basalt.fill(),
                 width = 3
             })
             local next_label = list_row:addLabel({
                 text = display,
+                background = colors.lightGray,
+                height = basalt.fill()
             })
 
         end
